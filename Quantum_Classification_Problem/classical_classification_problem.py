@@ -9,7 +9,10 @@ import matplotlib
 matplotlib.use('Agg')  # headless backend — no display window needed
 import matplotlib.pyplot as plt
 
-OUTPUT_DIR = "outputs/classical"
+# Paths are relative to this file, so the script runs from any working directory.
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(HERE, "..", "data", "movielens_sample.csv")
+OUTPUT_DIR = os.path.join(HERE, "outputs", "classical")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 np.random.seed(42)
@@ -26,7 +29,7 @@ LOSS_ZERO_THRESHOLD = 1e-2  # loss below this (AND 100% accuracy) = "converged"
 # so the two models are trained/evaluated on exactly the same data)
 # ---------------------------------------------------------------------------
 
-def load_dataset(path="movielens_sample.csv"):
+def load_dataset(path=DATA_PATH):
     df = pd.read_csv(path)
     required_columns = [
         "Movie 1 (Sci-Fi)",

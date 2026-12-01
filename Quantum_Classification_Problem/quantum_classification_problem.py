@@ -9,7 +9,10 @@ import matplotlib
 matplotlib.use('Agg')  # headless backend — no display window needed
 import matplotlib.pyplot as plt
 
-OUTPUT_DIR = "outputs/quantum"
+# Paths are relative to this file, so the script runs from any working directory.
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA_PATH = os.path.join(HERE, "..", "data", "movielens_sample.csv")
+OUTPUT_DIR = os.path.join(HERE, "outputs", "quantum")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 np.random.seed(42)
@@ -29,7 +32,7 @@ dev = qml.device("default.qubit", wires=n_qubits)
 # Data loading & preprocessing
 # ---------------------------------------------------------------------------
 
-def load_dataset(path="movielens_sample.csv"):
+def load_dataset(path=DATA_PATH):
     df = pd.read_csv(path)
     required_columns = [
         "Movie 1 (Sci-Fi)",
