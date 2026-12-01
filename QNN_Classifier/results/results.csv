@@ -1,0 +1,5 @@
+model,params,accuracy,balanced_accuracy,roc_auc
+Majority class (always Romance),0,0.617,0.5,0.5
+Logistic regression (classical),5,0.621,0.552,0.632
+"Book QNN (4 layers), train set",48,0.681,0.638,0.743
+"Book QNN (4 layers), test set",48,0.596,0.557,0.578
